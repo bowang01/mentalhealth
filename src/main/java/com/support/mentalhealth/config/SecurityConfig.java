@@ -22,7 +22,7 @@ public class SecurityConfig {
 
     private final String[] AUTH_WHITELIST = {
             "/api/auth/**",
-            "/api/user/**",
+            "/api/user/login",
             "/v3/api-docs/**",
             "/swagger-ui/**",
             "/swagger-ui.html"

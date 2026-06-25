@@ -1,5 +1,6 @@
 package com.support.mentalhealth.service.impl;
 
+import com.support.mentalhealth.common.ResultCode;
 import com.support.mentalhealth.common.exception.BusinessException;
 import com.support.mentalhealth.dto.request.LoginRequest;
 import com.support.mentalhealth.dto.response.LoginResponse;
@@ -46,5 +47,18 @@ public class UserServiceImpl implements UserService {
         loginResponse.setUserInfo(UserInfoDTO.from(user));
 
         return loginResponse;
+    }
+
+    @Override
+    public UserInfoDTO getCurrentUser(String userId) {
+        // The userId is trusted: it comes from a token whose signature was already verified
+        // by JwtAuthenticationFilter. We still re-load from the DB to return fresh data
+        // (e.g. updated profile/status) rather than relying on stale claims inside the token.
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new BusinessException(
+                        ResultCode.USER_NOT_EXIST.getCode(),
+                        ResultCode.USER_NOT_EXIST.getMessage()));
+
+        return UserInfoDTO.from(user);
     }
 }
